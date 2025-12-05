@@ -1,4 +1,36 @@
 import importlib
+import torch
+import omegaconf
+import omegaconf.listconfig
+import omegaconf.dictconfig
+import omegaconf.base
+import omegaconf.nodes
+import typing
+import collections
+import pyannote.audio.core.model
+import pyannote.audio.core.task
+
+try:
+    # FIX for Torch 2.6+ weights_only=True default
+    torch.serialization.add_safe_globals([
+        omegaconf.listconfig.ListConfig,
+        omegaconf.dictconfig.DictConfig,
+        omegaconf.base.ContainerMetadata,
+        omegaconf.base.Metadata,
+        omegaconf.nodes.AnyNode,
+        typing.Any,
+        list,
+        collections.defaultdict,
+        dict,
+        int,
+        torch.torch_version.TorchVersion,
+        pyannote.audio.core.model.Introspection,
+        pyannote.audio.core.task.Specifications,
+        pyannote.audio.core.task.Problem,
+        pyannote.audio.core.task.Resolution
+    ])
+except AttributeError:
+    pass
 
 
 def _lazy_import(name):
